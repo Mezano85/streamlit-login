@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Logout</title>
+  </head>
+  <body>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script>
+      const firebaseConfig = {
+        apiKey: "__apiKey__",
+        authDomain: "__authDomain__",
+        projectId: "__projectId__",
+        storageBucket: "__storageBucket__",
+        messagingSenderId: "__messagingSenderId__",
+        appId: "__appId__",
+        measurementId: "__measurementId__"
+      };
+      if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+      }
+      function deleteCookie(name) {
+        document.cookie = name + '=; Max-Age=0; path=/; SameSite=Lax';
+      }
+      firebase.auth().signOut().finally(function() {
+        deleteCookie('fb_token');
+        if (window && window.parent) {
+          try { window.parent.location.reload(); } catch (e) { window.location.reload(); }
+        } else {
+          window.location.reload();
+        }
+      });
+    </script>
+  </body>
+</html>
