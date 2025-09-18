@@ -1,0 +1,15 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+*.swp
+.python-version
+.venv
+.env
+.env.*
+.git
+.gitignore
+node_modules
+.build
+.cache
+.DS_Store
